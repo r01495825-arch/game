@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brain Puzzle Challenge</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      background:linear-gradient(135deg,#070b1a,#111827,#1e1b4b);
+      overflow-x:hidden;
+      color:white;
+    }
+
+    .background{
+      position:fixed;
+      inset:0;
+      overflow:hidden;
+      z-index:-1;
+    }
+
+    .circle{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(70px);
+      opacity:0.5;
+      animation:float 8s infinite ease-in-out;
+    }
+
+    .circle:nth-child(1){
+      width:320px;
+      height:320px;
+      background:#7c3aed;
+      top:-100px;
+      left:-100px;
+    }
+
+    .circle:nth-child(2){
+      width:300px;
+      height:300px;
+      background:#06b6d4;
+      bottom:-100px;
+      right:-100px;
+      animation-delay:2s;
+    }
+
+    .circle:nth-child(3){
+      width:250px;
+      height:250px;
+      background:#ec4899;
+      top:40%;
+      left:45%;
+      animation-delay:4s;
+    }
+
+    @keyframes float{
+      0%,100%{
+        transform:translateY(0px) scale(1);
+      }
+      50%{
+        transform:translateY(-30px) scale(1.1);
+      }
+    }
+
+    .container{
+      width:100%;
+      max-width:1200px;
+      margin:auto;
+      padding:30px 20px 100px;
+    }
+
+    .hero{
+      text-align:center;
+      margin-bottom:40px;
+      animation:fadeIn 1s ease;
+    }
+
+    .hero h1{
+      font-size:60px;
+      font-weight:800;
+      background:linear-gradient(to right,#60a5fa,#c084fc,#f472b6);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      margin-bottom:15px;
+    }
+
+    .hero p{
+      color:#d1d5db;
+      font-size:18px;
+      line-height:1.8;
+      max-width:850px;
+      margin:auto;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+      margin-top:35px;
+    }
+
+    .stat-box{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.15);
+      backdrop-filter:blur(12px);
+      border-radius:25px;
+      padding:25px;
+      text-align:center;
+      transition:0.4s;
+      box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .stat-box:hover{
+      transform:translateY(-8px) scale(1.03);
+    }
+
+    .stat-box h2{
+      font-size:40px;
+      color:#60a5fa;
+      margin-bottom:8px;
+    }
+
+    .game-box{
+      margin-top:50px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.15);
+      backdrop-filter:blur(14px);
+      border-radius:35px;
+      padding:40px;
+      box-shadow:0 20px 60px rgba(0,0,0,0.4);
+      animation:fadeUp 1s ease;
+    }
+
+    .level{
+      display:inline-block;
+      padding:10px 22px;
+      background:linear-gradient(135deg,#7c3aed,#ec4899);
+      border-radius:50px;
+      font-weight:600;
+      font-size:14px;
+      margin-bottom:25px;
+      letter-spacing:1px;
+    }
+
+    .progress-container{
+      width:100%;
+      height:15px;
+      background:rgba(255,255,255,0.1);
+      border-radius:50px;
+      overflow:hidden;
+      margin-bottom:35px;
+    }
+
+    .progress{
+      width:0%;
+      height:100%;
+      background:linear-gradient(to right,#06b6d4,#8b5cf6,#ec4899);
+      transition:0.5s;
+    }
+
+    .question{
+      font-size:30px;
+      line-height:1.8;
+      font-weight:700;
+      margin-bottom:30px;
+    }
+
+    .input-area{
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    input{
+      flex:1;
+      min-width:250px;
+      padding:18px;
+      border:none;
+      outline:none;
+      border-radius:18px;
+      background:rgba(255,255,255,0.1);
+      color:white;
+      font-size:17px;
+    }
+
+    input::placeholder{
+      color:#d1d5db;
+    }
+
+    button{
+      padding:18px 24px;
+      border:none;
+      border-radius:18px;
+      color:white;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      transform:translateY(-4px);
+    }
+
+    .cek{
+      background:linear-gradient(135deg,#3b82f6,#9333ea);
+    }
+
+    .next{
+      background:linear-gradient(135deg,#10b981,#14b8a6);
+    }
+
+    .lihat{
+      background:linear-gradient(135deg,#f59e0b,#ef4444);
+    }
+
+    .message{
+      margin-top:20px;
+      padding:18px;
+      border-radius:18px;
+      display:none;
+      font-weight:600;
+      animation:fadeIn 0.5s ease;
+    }
+
+    .benar{
+      background:rgba(34,197,94,0.2);
+      border:1px solid rgba(34,197,94,0.5);
+      color:#86efac;
+    }
+
+    .salah{
+      background:rgba(239,68,68,0.2);
+      border:1px solid rgba(239,68,68,0.5);
+      color:#fca5a5;
+    }
+
+    .jawaban{
+      margin-top:20px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.15);
+      border-radius:20px;
+      padding:20px;
+      display:none;
+      line-height:1.8;
+    }
+
+    .footer{
+      margin-top:50px;
+      background:rgba(255,255,255,0.08);
+      border-radius:25px;
+      padding:30px;
+      text-align:center;
+      color:#d1d5db;
+      line-height:1.9;
+      border:1px solid rgba(255,255,255,0.12);
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(15px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:42px;
+      }
+
+      .question{
+        font-size:22px;
+      }
+
+      .game-box{
+        padding:25px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="background">
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+  </div>
+
+  <div class="container">
+
+    <div class="hero">
+      <h1>🧠 Brain Puzzle Challenge</h1>
+
+      <p>
+        Selamat datang di permainan teka-teki modern untuk mengasah logika,
+        kecerdasan, kreativitas, dan kemampuan berpikirmu.
+        Jawab semua pertanyaan dengan benar dan raih skor tertinggi!
+      </p>
+
+      <div class="stats">
+
+        <div class="stat-box">
+          <h2 id="score">0</h2>
+          <p>Skor Kamu</p>
+        </div>
+
+        <div class="stat-box">
+          <h2 id="nomor">1</h2>
+          <p>Soal Saat Ini</p>
+        </div>
+
+        <div class="stat-box">
+          <h2>25</h2>
+          <p>Total Soal</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="game-box">
+
+      <div class="level">LEVEL OTAK MASTER</div>
+
+      <div class="progress-container">
+        <div class="progress" id="progress"></div>
+      </div>
+
+      <div class="question" id="question"></div>
+
+      <div class="input-area">
+
+        <input type="text" id="answer" placeholder="Masukkan jawaban kamu...">
+
+        <button class="cek" onclick="cekJawaban()">
+          Periksa
+        </button>
+
+        <button class="next" onclick="nextQuestion()">
+          Berikutnya
+        </button>
+
+        <button class="lihat" onclick="lihatJawaban()">
+          Jawaban
+        </button>
+
+      </div>
+
+      <div class="message" id="message"></div>
+
+      <div class="jawaban" id="jawaban"></div>
+
+    </div>
+
+    <div class="footer">
+      ✨ Teruslah belajar dan mengasah kemampuan berpikirmu setiap hari.
+      Orang hebat bukan hanya orang pintar, tetapi orang yang mau terus mencoba,
+      tidak menyerah, dan selalu percaya pada dirinya sendiri.
+      Selamat bermain dan semoga harimu menyenangkan 🚀
+    </div>
+
+  </div>
+
+  <script>
+
+    const puzzles = [
+
+      {
+        question:"Aku punya kota tapi tidak punya rumah, punya hutan tapi tidak punya pohon, punya sungai tapi tidak punya air. Apakah aku?",
+        answer:"peta"
+      },
+
+      {
+        question:"Apa yang semakin basah saat mengeringkan sesuatu?",
+        answer:"handuk"
+      },
+
+      {
+        question:"Apa yang punya banyak kunci tetapi tidak bisa membuka pintu?",
+        answer:"piano"
+      },
+
+      {
+        question:"Semakin banyak diambil semakin besar jadinya. Apakah itu?",
+        answer:"lubang"
+      },
+
+      {
+        question:"Apa yang memiliki kepala dan ekor tetapi tidak punya badan?",
+        answer:"koin"
+      },
+
+      {
+        question:"Apa yang selalu naik tetapi tidak pernah turun?",
+        answer:"umur"
+      },
+
+      {
+        question:"Aku selalu datang tetapi tidak pernah tiba. Apakah aku?",
+        answer:"besok"
+      },
+
+      {
+        question:"Apa yang punya gigi tetapi tidak bisa menggigit?",
+        answer:"sisir"
+      },
+
+      {
+        question:"Apa yang penuh lubang tetapi tetap bisa menampung air?",
+        answer:"spons"
+      },
+
+      {
+        question:"Apa yang punya wajah dan dua tangan tetapi tidak punya kaki?",
+        answer:"jam"
+      },
+
+      {
+        question:"Apa yang bisa berbicara tanpa mulut dan mendengar tanpa telinga?",
+        answer:"gema"
+      },
+
+      {
+        question:"Apa yang bisa pecah walaupun tidak disentuh?",
+        answer:"janji"
+      },
+
+      {
+        question:"Apa yang mengisi ruangan tetapi tidak memakan tempat?",
+        answer:"cahaya"
+      },
+
+      {
+        question:"Apa yang memiliki mata tetapi tidak bisa melihat?",
+        answer:"jarum"
+      },
+
+      {
+        question:"Apa yang memiliki leher tetapi tidak punya kepala?",
+        answer:"botol"
+      },
+
+      {
+        question:"Apa yang bisa ditangkap tetapi tidak bisa dilempar?",
+        answer:"flu"
+      },
+
+      {
+        question:"Aku ringan seperti bulu tetapi orang terkuat tidak bisa menahanku lama. Apakah aku?",
+        answer:"nafas"
+      },
+
+      {
+        question:"Apa yang memiliki jari tetapi tidak hidup?",
+        answer:"sarung tangan"
+      },
+
+      {
+        question:"Aku selalu di depanmu tetapi tidak bisa dilihat. Apakah aku?",
+        answer:"masa depan"
+      },
+
+      {
+        question:"Apa yang memiliki satu kaki tetapi tidak bisa berjalan?",
+        answer:"meja"
+      },
+
+      {
+        question:"Apa yang berjalan tetapi tidak punya kaki?",
+        answer:"waktu"
+      },
+
+      {
+        question:"Apa yang bisa naik turun tanpa bergerak?",
+        answer:"tangga"
+      },
+
+      {
+        question:"Apa yang punya sayap tetapi tidak bisa terbang?",
+        answer:"kipas"
+      },
+
+      {
+        question:"Apa yang semakin besar jika diputar?",
+        answer:"volume"
+      },
+
+      {
+        question:"Apa yang bisa dilihat saat gelap tetapi hilang saat terang?",
+        answer:"bayangan"
+      }
+
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    const question = document.getElementById('question');
+    const answer = document.getElementById('answer');
+    const message = document.getElementById('message');
+    const jawaban = document.getElementById('jawaban');
+    const scoreText = document.getElementById('score');
+    const nomor = document.getElementById('nomor');
+    const progress = document.getElementById('progress');
+
+    function loadQuestion(){
+
+      question.innerHTML = puzzles[current].question;
+
+      answer.value = "";
+
+      message.style.display = "none";
+
+      jawaban.style.display = "none";
+
+      nomor.innerHTML = current + 1;
+
+      let persen = (current / puzzles.length) * 100;
+
+      progress.style.width = persen + "%";
+
+    }
+
+    function cekJawaban(){
+
+      const user = answer.value.toLowerCase().trim();
+
+      const benar = puzzles[current].answer.toLowerCase();
+
+      message.style.display = "block";
+
+      if(user === benar){
+
+        message.className = "message benar";
+
+        message.innerHTML = "✅ Jawaban benar! Kamu sangat pintar!";
+
+        score += 10;
+
+        scoreText.innerHTML = score;
+
+      }else{
+
+        message.className = "message salah";
+
+        message.innerHTML = "❌ Jawaban salah! Coba pikir lagi ya.";
+
+      }
+
+    }
+
+    function lihatJawaban(){
+
+      jawaban.style.display = "block";
+
+      jawaban.innerHTML = `
+        <h3>💡 Jawaban:</h3>
+        <p><b>${puzzles[current].answer}</b></p>
+      `;
+
+    }
+
+    function nextQuestion(){
+
+      current++;
+
+      if(current >= puzzles.length){
+
+        question.innerHTML = `
+          🎉 SELAMAT!<br><br>
+          Kamu berhasil menyelesaikan semua teka-teki!<br><br>
+          🏆 Skor Akhir Kamu: ${score}
+        `;
+
+        document.querySelector('.input-area').style.display = 'none';
+
+        progress.style.width = '100%';
+
+        message.style.display = 'block';
+
+        message.className = 'message benar';
+
+        message.innerHTML = '🔥 Kamu berhasil menamatkan game teka-teki profesional ini!';
+
+        jawaban.style.display = 'block';
+
+        jawaban.innerHTML = `
+          <h3>🚀 Hebat Sekali!</h3>
+
+          <p>
+            Kamu telah membuktikan kemampuan logika dan kreativitasmu.
+            Terus belajar dan jangan pernah menyerah untuk menjadi lebih hebat setiap hari.
+          </p>
+        `;
+
+        return;
+
+      }
+
+      loadQuestion();
+
+    }
+
+    answer.addEventListener('keypress',function(e){
+
+      if(e.key === 'Enter'){
+
+        cekJawaban();
+
+      }
+
+    });
+
+    loadQuestion();
+
+  </script>
+
+</body>
+</html>
